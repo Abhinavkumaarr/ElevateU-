@@ -1,125 +1,229 @@
-# ElevateU
+# ElevateU 🚀
 
-ElevateU is a full-stack university campus achievement-sharing platform built with **Next.js 14 (App Router)** and **Django REST Framework**. Students can showcase academic, technical, extracurricular, and personal milestones, connect with peers, explore university events, endorse skills, and climb transparent campus leaderboards.
+**A Campus Achievement-Sharing & Student Networking Platform**
 
----
+ElevateU is a full-stack university platform where students can showcase their achievements, build digital portfolios, connect with peers, discover campus events, endorse skills, and track their progress through campus leaderboards.
 
-## Key Features
+Built using **Next.js 14, Django REST Framework, and PostgreSQL**, ElevateU aims to create a centralized space for recognizing and celebrating student accomplishments.
 
-- **Campus-Verified Authentication**
-  - Registration restricted to configurable university email domains (`ALLOWED_EMAIL_DOMAINS`, default `bennett.edu.in`).
-  - 6-digit email OTP verification with expiry, DB-backed attempt lockout, and resend cooldown.
-  - Login with **email or username** (unverified accounts are blocked with `403`).
-  - JWT access/refresh tokens with rotation, blacklisting on logout, and password change.
-- **Achievement Feed & Posts**
-  - Share achievements with title, story, unified category, and **image file upload** (Pillow-validated JPEG/PNG/WebP up to 5 MB) or optional image URL.
-  - Explore & Following feeds, search, category filters, owner-only edit/delete.
-  - Idempotent likes and full comments (create/delete) with atomic signal-synced counters.
-- **Student Profiles, Skills & Discovery**
-  - Search and filter students across campus by name, major, field of interest, or skill.
-  - Public profiles with avatar upload (max 2 MB), bio, department, year of study, followers/following lists, achievement posts, portfolio milestones, and peer-endorsed skills.
-  - **Privacy:** Student email addresses are never exposed in public API responses.
-- **Campus Leaderboard**
-  - Single configurable scoring engine:
-    `score = (likes × LEADERBOARD_WEIGHT_LIKE) + (comments × LEADERBOARD_WEIGHT_COMMENT) + (followers × LEADERBOARD_WEIGHT_FOLLOW)`
-    *(defaults: `2 / 3 / 5`)*.
-  - Supports categories, overall (`all`), and `weekly` / `monthly` / `all_time` periods with competition tie ranking and stale row cleanup.
-- **University Events & RSVPs**
-  - Browse upcoming/past events, filter by category, host new events, register/cancel with capacity checks.
-- **In-App Notifications**
-  - Automated notifications for likes, comments, follows, skill endorsements, and event RSVPs with unread badge and mark-as-read controls.
+## 🌐 Live Deployment
+
+- **Frontend:** [https://elevate-u-ochre.vercel.app](https://elevate-u-ochre.vercel.app)
+- **Backend:** [https://elevateu-backend-production.onrender.com](https://elevateu-backend-production.onrender.com)
+- **Source Code:** [GitHub Repository](https://github.com/Abhinavkumaarr/ElevateU-)
+
+> **Deployment note:** The frontend and backend are deployed and connected. Email verification delivery is still pending SMTP configuration.
 
 ---
 
-## Technology Stack
+## ✨ Key Features
+
+### 1. Campus-Verified Authentication
+- University email registration restricted to configurable domains (default: `bennett.edu.in`).
+- Six-digit email OTP verification with expiry, attempt limits, and resend cooldown.
+- Login using email or username.
+- JWT access and refresh token authentication.
+- Token rotation, logout blacklisting, and password change support.
+
+### 2. Achievement Feed & Posts
+- Share achievements with titles, descriptions, categories, and images.
+- Upload JPEG, PNG, and WebP images with file validation.
+- Explore and Following feeds.
+- Search and filter achievements by category.
+- Edit and delete your own posts.
+- Like and comment on achievements.
+
+### 3. Student Profiles & Discovery
+- Search students by name, major, interests, and skills.
+- Personalized student profiles and digital portfolios.
+- Profile pictures, biographies, departments, and academic years.
+- Follow and connect with other students.
+- Skill endorsements from peers.
+- Public API responses protect student email addresses.
+
+### 4. Campus Leaderboard
+- Centralized achievement scoring system:
+
+  `Score = (Likes × 2) + (Comments × 3) + (Followers × 5)`
+
+- Configurable scoring weights.
+- Overall and category-based rankings.
+- Weekly, monthly, and all-time leaderboards.
+- Competition ranking with tie handling.
+
+### 5. University Events & RSVPs
+- Browse upcoming and past university events.
+- Filter events by category.
+- Host and publish events.
+- Register for or cancel event participation.
+- Event capacity management.
+
+### 6. In-App Notifications
+- Notifications for likes, comments, follows, skill endorsements, and event RSVPs.
+- Unread notification indicators.
+- Mark notifications as read.
+
+---
+
+## 🛠️ Technology Stack
 
 | Layer | Technologies |
 |---|---|
-| **Frontend** | Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, TanStack React Query v5, React Hook Form + Zod, Axios |
-| **Backend** | Django 5.2, Django REST Framework, SimpleJWT (with token blacklist), django-filter, drf-spectacular (OpenAPI 3), Pillow, WhiteNoise, Gunicorn |
-| **Database** | SQLite (local dev fallback) / PostgreSQL (production via `DATABASE_URL`) |
-| **Media Storage** | Local filesystem in dev / optional S3 or Cloudflare R2 in production |
-| **Testing & CI** | Django `TestCase` (36 tests), ESLint (`next/core-web-vitals`), TypeScript (`tsc --noEmit`), Playwright E2E API suite, GitHub Actions |
+| Frontend | Next.js 14, React 18, TypeScript, Tailwind CSS |
+| State Management | TanStack React Query v5 |
+| Forms & Validation | React Hook Form, Zod |
+| API Communication | Axios |
+| Backend | Python, Django 5.2, Django REST Framework |
+| Authentication | SimpleJWT |
+| Database | SQLite (local development), PostgreSQL (production) |
+| Media Storage | Local filesystem (development), S3-compatible object storage (production) |
+| API Documentation | drf-spectacular, OpenAPI 3 |
+| Deployment | Vercel, Render, Neon |
+| Testing | Django TestCase, Playwright, ESLint, TypeScript |
+| CI/CD | GitHub Actions |
 
 ---
 
-## Architecture Overview
+## 🏗️ Architecture
 
 ```text
-elevateu123/
+ElevateU/
+│
 ├── Backend/
-│   ├── elevateu_backend/   # Env-driven Django settings, URLs, WSGI/ASGI
-│   ├── core/               # Shared constants, permissions, validators, leaderboard & endorsements
-│   ├── users/              # CustomUser, EmailVerification, auth API, discovery & profiles
-│   ├── posts/              # Achievement Posts (image upload) & Milestone Achievements
-│   ├── engagement/         # Like, Comment, Follow, Event, EventRegistration, Skill, Notification
+│   ├── elevateu_backend/    # Django configuration and API routing
+│   ├── core/                # Shared utilities and leaderboard logic
+│   ├── users/               # Authentication and student profiles
+│   ├── posts/               # Achievement posts and portfolios
+│   ├── engagement/          # Likes, comments, follows and events
 │   ├── requirements.txt
 │   └── Dockerfile
+│
 ├── Frontend/
-│   ├── app/                # Next.js 14 App Router pages
-│   └── src/                # components/, hooks/, lib/, providers/, context/, schemas/, types/
-├── e2e/                    # Playwright API smoke tests
-├── docs/                   # API reference & deployment guide
-├── .github/workflows/      # CI pipeline
-├── docker-compose.yml      # Local full-stack Docker setup (Postgres + Django + Next.js)
-├── render.yaml             # Render backend + PostgreSQL blueprint
-├── .env.example            # Unified environment variable template
-├── SETUP.md                # Local development setup guide
-└── PROJECT_AUDIT.md        # Initial codebase audit report
+│   ├── app/                 # Next.js App Router pages
+│   └── src/
+│       ├── components/
+│       ├── hooks/
+│       ├── lib/
+│       ├── providers/
+│       ├── context/
+│       ├── schemas/
+│       └── types/
+│
+├── e2e/                     # Playwright API tests
+├── docs/                    # Project documentation
+├── .github/workflows/       # GitHub Actions CI
+├── docker-compose.yml
+├── render.yaml
+├── .env.example
+├── SETUP.md
+└── README.md
 ```
 
 ---
 
-## Quick Start
+## 🚀 Getting Started
 
-See [SETUP.md](SETUP.md) for detailed instructions and troubleshooting.
+### Prerequisites
 
-### 1. Configure Environment
+- Python 3.12+
+- Node.js 18+
+- npm
+- Git
+
+### 1. Clone the Repository
+
 ```bash
-cp .env.example .env
+git clone https://github.com/Abhinavkumaarr/ElevateU-.git
+cd ElevateU-
 ```
 
-### 2. Run Backend (Django)
+### 2. Configure Environment Variables
+
+Copy the example environment file:
+
+```bash
+# Windows PowerShell
+Copy-Item .env.example .env
+```
+
+Configure the required environment variables in `.env` according to the setup guide.
+
+### 3. Set Up the Backend
+
 ```bash
 cd Backend
+
 python -m venv .venv
-# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
+
+# Apply database migrations
 python manage.py migrate
+
+# Create an administrator account
 python manage.py createsuperuser
+
+# Start the development server
 python manage.py runserver 8000
 ```
-- API root: `http://localhost:8000/api/`
-- Interactive OpenAPI docs: `http://localhost:8000/api/docs/`
+
+Backend API:
+
+- API: `http://localhost:8000/api/`
+- API documentation: `http://localhost:8000/api/docs/`
 - Health check: `http://localhost:8000/api/health/`
 
-### 3. Run Frontend (Next.js)
+### 4. Set Up the Frontend
+
+Open another terminal:
+
 ```bash
 cd Frontend
+
+# Install dependencies
 npm ci
+
+# Start development server
 npm run dev
 ```
-- App: `http://localhost:3000`
 
-### 4. Recalculate Leaderboard
+Frontend:
+
+`http://localhost:3000`
+
+### 5. Recalculate the Leaderboard
+
+From the backend directory:
+
 ```bash
-cd Backend
 python manage.py recalculate_leaderboard
 ```
 
+For Docker-based setup, refer to [SETUP.md](SETUP.md).
+
 ---
 
-## Verification Commands
+## 🧪 Verification & Testing
+
+### Backend
 
 ```bash
-# Backend
 cd Backend
+
 python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py test
+```
 
-# Frontend
+### Frontend
+
+```bash
 cd Frontend
+
 npm run lint
 npx tsc --noEmit
 npm run build
@@ -127,25 +231,42 @@ npm run build
 
 ---
 
-## Documentation
+## 📚 Documentation
 
-- [SETUP.md](SETUP.md) — Local environment setup & Docker guide
-- [docs/API.md](docs/API.md) — REST API endpoint reference
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Production deployment guide (Vercel + Render/Railway + PostgreSQL + S3/R2)
-- [PROJECT_AUDIT.md](PROJECT_AUDIT.md) — Baseline codebase audit
+- [Local Setup Guide](SETUP.md)
+- [API Documentation](docs/API.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
+- [Project Audit](PROJECT_AUDIT.md)
 
-## Screenshots
+---
 
-*Add screenshots of the Campus Feed, Discover Students, Student Profile, Leaderboard, and Events pages under `docs/screenshots/` once deployed or populated with demo data.*
+## 📸 Screenshots
 
-## Future Improvements
+Screenshots of the following pages will be added as the deployed application is populated and tested:
 
-- Password reset via signed email link when SMTP is configured.
-- Scheduled cron/Celery job for periodic leaderboard recalculation.
-- Real-time notifications via WebSockets or Server-Sent Events.
-- Content reporting and moderation panel for campus administrators.
+- Campus Achievement Feed
+- Student Discovery
+- Student Profile
+- Campus Leaderboard
+- University Events
+
+---
+
+## 🔮 Future Improvements
+
+- Complete production email verification and password reset.
+- Scheduled leaderboard recalculation.
+- Real-time notifications using WebSockets or Server-Sent Events.
+- Content reporting and moderation tools for university administrators.
 - PDF export for student achievement portfolios.
+- Expanded analytics and student engagement insights.
 
-## License
+---
 
-MIT — see [LICENSE](LICENSE).
+## 📄 License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+**Built to help students showcase their achievements, connect with peers, and grow together.**
