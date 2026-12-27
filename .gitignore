@@ -1,0 +1,59 @@
+# Python & Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Django local artifacts
+Backend/db.sqlite3
+Backend/db.sqlite3-journal
+*.sqlite3
+Backend/media/
+Backend/staticfiles/
+*.log
+
+# Environment variables & secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+Backend/.env
+Frontend/.env
+Frontend/.env.local
+Frontend/.env.*.local
+
+# Node / Next.js
+Frontend/node_modules/
+Frontend/.next/
+Frontend/out/
+node_modules/
+.next/
+*.tsbuildinfo
+Frontend/tsconfig.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# Playwright / E2E
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+
+# Coverage & caches
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
